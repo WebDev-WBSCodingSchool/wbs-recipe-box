@@ -1,2 +1,9 @@
+export { default as Account } from './Account.tsx';
+export { default as Collection } from './Collection.tsx';
 export { default as Home } from './Home.tsx';
+export { default as Login } from './Login.tsx';
+export { default as MyRecipes } from './MyRecipes.tsx';
 export { default as NotFound } from './NotFound.tsx';
+export { default as RecipeDetail } from './RecipeDetail.tsx';
+export { default as RecipeForm } from './RecipeForm.tsx';
+export { default as Register } from './Register.tsx';

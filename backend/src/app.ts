@@ -1,15 +1,21 @@
 import express from 'express';
+import { toNodeHandler } from 'better-auth/node';
+import '#db';
+import { PORT } from '#config';
 import { errorHandler, notFoundHandler } from '#middleware';
+import { auth } from './auth/auth.ts';
+import collectionRouter from './collection/collection.routes.ts';
+import recipesRouter from './recipes/recipes.routes.ts';
 
 const app = express();
-const port = process.env.PORT || '3000';
 
+app.all('/api/auth/*splat', toNodeHandler(auth));
 app.use(express.json());
 
-// Mount your feature routers here, for example: app.use('/users', userRoutes);
+app.use('/api/recipes', recipesRouter);
+app.use('/api/collection', collectionRouter);
+
 app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
-app.listen(port, () =>
-  console.log(`\x1b[35mExample app listening at http://localhost:${port}\x1b[0m`)
-);
+app.listen(PORT, () => console.log(`\x1b[35mAPI listening at http://localhost:${PORT}\x1b[0m`));

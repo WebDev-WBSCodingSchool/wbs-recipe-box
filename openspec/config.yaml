@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Recipe Box: one repository with an Express API in backend/ and a React
+  app in frontend/, on the latest LTS of Node.js. Run npm commands inside
+  the folder they belong to.
+  backend/: Express 5, TypeScript, Mongoose (MongoDB), Zod and Better Auth.
+  Code is organised by feature: src/<feature>/ holds <feature>.routes.ts,
+  <feature>.controller.ts, <feature>.model.ts and <feature>.schemas.ts.
+  Shared code lives in src/config, src/db and src/middleware, imported
+  through the #config, #db and #middleware aliases. Every route is under
+  /api. requireAuth in src/auth/ checks the session and sets req.user;
+  owners come from req.user, never from the body. Errors are thrown with a
+  cause status and answered by errorHandler as {"message": "..."}.
+  Responses use id instead of _id and never include a user's email.
+  frontend/: React, React Router, Tailwind CSS and daisyUI. It calls the
+  API with relative /api URLs through the Vite proxy, reads the session
+  with authClient from src/data, and wraps signed-in pages in
+  ProtectedLayout. Follow the existing pages and layouts.
+  There is no test suite. Verify with npm run build in both folders, curl
+  for every API scenario against npm run dev, and every page scenario in
+  the browser, signed out and with two different users.

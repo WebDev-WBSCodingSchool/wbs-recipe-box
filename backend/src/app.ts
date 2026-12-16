@@ -18,4 +18,7 @@ app.use('/api/collection', collectionRouter);
 app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => console.log(`\x1b[35mAPI listening at http://localhost:${PORT}\x1b[0m`));
+app.listen(PORT, error => {
+  if (error) throw error;
+  console.log(`\x1b[35mAPI listening at http://localhost:${PORT}\x1b[0m`);
+});

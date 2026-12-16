@@ -7,19 +7,25 @@ Lets signed-in users store their own recipes through the API, public or private,
 ## Requirements
 
 ### Requirement: Recipe data
-A recipe SHALL have a `title` (non-empty string after trimming), a `description` (string, empty when not given), `ingredients` (an array of at least one `{ name, quantity, unit }`, where `name` is a non-empty string, `quantity` is a number greater than zero and `unit` is an optional string such as `g` or `tbsp`), `steps` (an ordered array of at least one non-empty string), `isPublic` (boolean, `false` when not given), an `owner` and `createdAt` and `updatedAt` timestamps. The owner SHALL always be the signed-in user who created the recipe; an `owner` sent in a request body SHALL be ignored. Steps and ingredients SHALL be returned in the order they were sent.
+A recipe SHALL have a `title` (non-empty string after trimming), a `description` (string, empty when not given), `isPublic` (boolean, `false` when not given), an `owner` and `createdAt` and `updatedAt` timestamps.
 
 #### Scenario: Defaults applied on create
 - **WHEN** a signed-in user creates a recipe with a title, one ingredient and one step, and no `description` or `isPublic`
 - **THEN** the stored recipe has `description` equal to `""` and `isPublic` equal to `false`
 
-#### Scenario: Owner taken from the session
-- **WHEN** a signed-in user creates a recipe whose body includes `"owner": "<another user's id>"`
-- **THEN** the created recipe's owner is the signed-in user
+### Requirement: Ingredients and steps
+A recipe SHALL have `ingredients`, an array of at least one `{ name, quantity, unit }` where `name` is a non-empty string, `quantity` is a number greater than zero and `unit` is an optional string such as `g` or `tbsp`, and `steps`, an ordered array of at least one non-empty string. Steps and ingredients SHALL be returned in the order they were sent.
 
 #### Scenario: Order preserved
 - **WHEN** a recipe is created with steps `["Boil water", "Add pasta", "Drain"]`
 - **THEN** every response for that recipe lists the steps in that same order
+
+### Requirement: Recipe owner
+The owner SHALL always be the signed-in user who created the recipe; an `owner` sent in a request body SHALL be ignored.
+
+#### Scenario: Owner taken from the session
+- **WHEN** a signed-in user creates a recipe whose body includes `"owner": "<another user's id>"`
+- **THEN** the created recipe's owner is the signed-in user
 
 ### Requirement: Response shape
 Every recipe in a response SHALL use `id` instead of `_id`, SHALL NOT include a `__v` field, and SHALL present its owner as an object with exactly `id` and `name`. No recipe response SHALL contain any user's email address.
@@ -40,7 +46,7 @@ Every error from the recipes API SHALL be answered as JSON of the form `{ "messa
 - **THEN** the body is `{ "message": "..." }` with a non-empty, human-readable message
 
 ### Requirement: Validation
-The API SHALL validate request bodies for create and update against the recipe data rules, and SHALL validate the `:id` path parameter as a well-formed recipe id. Invalid input SHALL be answered with `400` and a message that names the invalid fields. Authentication SHALL be checked before validation, so a signed-out request is answered with `401` even when its body or id is invalid.
+The API SHALL validate request bodies for create and update against the rules in Recipe data and Ingredients and steps, and SHALL validate the `:id` path parameter as a well-formed recipe id. Invalid input SHALL be answered with `400` and a message that names the invalid fields. Authentication SHALL be checked before validation, so a signed-out request is answered with `401` even when its body or id is invalid.
 
 #### Scenario: Missing title
 - **WHEN** a signed-in user sends `POST /api/recipes` with an empty or whitespace-only `title`

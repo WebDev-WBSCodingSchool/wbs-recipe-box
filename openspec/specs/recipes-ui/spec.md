@@ -56,7 +56,7 @@ The page `/my-recipes` SHALL be available only to signed-in users; signed-out vi
 - **THEN** the browser is sent to `/login`
 
 ### Requirement: Recipe form
-The pages `/my-recipes/new` and `/my-recipes/:id/edit` SHALL show a form with a title input, a description textarea, one row per ingredient (name, quantity and optional unit), one row per step, buttons to add an ingredient row and a step row, a button on each row to remove it, and a public switch. A row SHALL NOT be removable when it is the only row of its list. A new form SHALL start with one empty ingredient row, one empty step row and the public switch off. The edit form SHALL start filled with the recipe's current values. On a successful save the browser SHALL go to `/recipes/:id` of the saved recipe.
+The pages `/my-recipes/new` and `/my-recipes/:id/edit` SHALL show a form with a title input, a description textarea, one row per ingredient (name, quantity and optional unit), one row per step, buttons to add an ingredient row and a step row, a button on each row to remove it, and a public switch. A row SHALL NOT be removable when it is the only row of its list. On a successful save the browser SHALL go to `/recipes/:id` of the saved recipe.
 
 #### Scenario: Create a recipe
 - **WHEN** a signed-in user fills in a title, two ingredients and three steps, turns the public switch on and submits on `/my-recipes/new`
@@ -81,6 +81,17 @@ The pages `/my-recipes/new` and `/my-recipes/:id/edit` SHALL show a form with a 
 #### Scenario: Edit a recipe that is not found
 - **WHEN** a signed-in user opens `/my-recipes/<id>/edit` for a recipe that does not exist or is another user's private recipe
 - **THEN** the page shows a "Recipe not found" message and does not show the form
+
+### Requirement: Form starting values
+A new form SHALL start with one empty ingredient row, one empty step row and the public switch off. The edit form SHALL start filled with the recipe's current values.
+
+#### Scenario: New form
+- **WHEN** a signed-in user opens `/my-recipes/new`
+- **THEN** the form shows one empty ingredient row, one empty step row and the public switch off
+
+#### Scenario: Edit form filled
+- **WHEN** the owner opens `/my-recipes/:id/edit`
+- **THEN** the form shows the recipe's current title, description, ingredients, steps and public setting
 
 ### Requirement: Form validation
 The form SHALL check the same rules as the API before sending: a non-empty title, at least one ingredient, every ingredient with a non-empty name and a quantity greater than zero, at least one step, and every step non-empty. When a rule fails, the form SHALL NOT send the request and SHALL show a message next to each invalid field. Fields SHALL keep their values after a failed check.

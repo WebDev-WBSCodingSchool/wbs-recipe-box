@@ -47,7 +47,7 @@ Only the backend reads env files: `npm run dev` loads `backend/.env.development.
 | ----------- | --------------- | ------------------------------------------------------------------ |
 | `backend/`  | `npm run dev`   | runs the API from the TypeScript source and restarts it on changes |
 | `backend/`  | `npm run build` | compiles the API into `backend/dist`                               |
-| `backend/`  | `npm start`     | builds and runs the compiled API                                   |
+| `backend/`  | `npm start`     | runs the API compiled by `npm run build`                           |
 | `frontend/` | `npm run dev`   | starts the development server with the `/api` proxy                |
 | `frontend/` | `npm run lint`  | checks the code with oxlint                                        |
 | `frontend/` | `npm run build` | type-checks the app and builds it into `frontend/dist`             |

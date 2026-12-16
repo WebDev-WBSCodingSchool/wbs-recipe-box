@@ -46,7 +46,7 @@ Every error from the recipes API SHALL be answered as JSON of the form `{ "messa
 - **THEN** the body is `{ "message": "..." }` with a non-empty, human-readable message
 
 ### Requirement: Validation
-The API SHALL validate request bodies for create and update against the recipe data rules, and SHALL validate the `:id` path parameter as a well-formed recipe id. Invalid input SHALL be answered with `400` and a message that names the invalid fields. Authentication SHALL be checked before validation, so a signed-out request is answered with `401` even when its body or id is invalid.
+The API SHALL validate request bodies for create and update against the rules in Recipe data and Ingredients and steps, and SHALL validate the `:id` path parameter as a well-formed recipe id. Invalid input SHALL be answered with `400` and a message that names the invalid fields. Authentication SHALL be checked before validation, so a signed-out request is answered with `401` even when its body or id is invalid.
 
 #### Scenario: Missing title
 - **WHEN** a signed-in user sends `POST /api/recipes` with an empty or whitespace-only `title`

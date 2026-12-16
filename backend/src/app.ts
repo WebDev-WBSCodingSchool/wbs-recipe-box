@@ -10,6 +10,7 @@ app.use(express.json());
 app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
-app.listen(port, () =>
-  console.log(`\x1b[35mExample app listening at http://localhost:${port}\x1b[0m`)
-);
+app.listen(port, error => {
+  if (error) throw error;
+  console.log(`\x1b[35mExample app listening at http://localhost:${port}\x1b[0m`);
+});
